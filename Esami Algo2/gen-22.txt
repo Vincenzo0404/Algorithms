@@ -1,0 +1,94 @@
+"""
+Progettazione di Algoritmi - Esame canale WOLLAN gennaio 2022
+
+Esercizio 1. 
+Dare lo pseudocodice di un algoritmo che prenda in input un grafo G con pesi p:E(G)->R+ 
+positivi sugli archi e un arco f, e restituisce "YES" se esiste un albero di copertura di peso minimo (MST) 
+che contiene l'arco f. L'algoritmo dovrebbe avere complessità O(n+m).
+
+Esercizio 2. 
+Una foglia in un albero è un vertice con un solo vicino. Dare lo pseudocodice di un 
+algoritmo che prenda in input il vettore V[] dei padri di un albero di lunghezza n e restituisce l'elenco di 
+tutte le foglie dell'albero. L'algoritmo dovrebbe avere complessità O(n).
+
+Esercizio 3. 
+Una pedina è posizionata sulla casella (1, 1) in alto a sinistra di una scacchiera n×n e 
+mediante una sequenza di mosse tra caselle adiacenti deve raggiungere la casella (n, n) in basso a 
+destra. Una pedina posizionata sulla generica casella (i, j) ha al più due mosse possibili: spostarsi verso il 
+basso nella casella (i + 1, j), posto che i < n, o spostarsi verso destra nella casella (i, j + 1), posto che j < n. 
+La sequenza di caselle toccate determina un cammino. Ogni casella della scacchiera ha un colore c(i, j) 
+che è o rosso o verde. Un cammino detto rainbow se passa da al minimo una casella rossa e al minimo 
+una verde. Descrivere un algoritmo che in tempo O(n²) calcola il numero di cammini rainbow da (1, 1) a 
+(n, n).
+"""
+
+
+func1(g, f):
+    IDEA:
+    Kruskal costruisce un MST aggiungendo gli archi in ordine crescente di peso.
+    Quando arriva a f, tutti gli archi con peso minore di f sono già stati presi in considerazione.
+    Se esiste un cammino che collega x e y senza f usando solo archi con peso strettamente minore di f_w, 
+    allora l’arco f non sarà mai necessario per connettere x e y, perché esiste un modo più leggero per farlo.
+
+    x, y, f_w = f
+
+    uf = UnionFind(len(g))
+
+    g.remove(f)
+    for u, v, w in g.edges
+        if w >= f_w     #voglio vedere se u->v senza usare f con archi di peso minore a f_w
+            continue
+        if find(u) != find(v)
+            union(u, v)
+    g.add_edge(f)
+    if find(x) == find(y) #se ho trovato un modo di raggiungere y da x usando solo archi di peso minore non scelgo mai f
+        return False
+    return True #altrimenti f verrà sempre scelto perché è il modo migliore di raggiungere y da x
+
+func2(V)
+    is_parent = [False] * len(V)
+    for node in V
+        is_parent[V] = True
+    leaves = list()
+    for i in range(n)
+        if not is_parent[i]
+            leaves.append(i)
+    return leaves
+
+
+func3(m, c)
+    n = len(m)
+
+    dp = array multidimensionale n x n x 3
+
+
+    n-= 1
+
+
+    queue = queue((n, n))
+
+    n_color = c[n][n]
+    dp[n][n][n_color] += 1
+    
+    while queue:
+        i , j = queue.popleft()
+        current_color = c[i][j]
+        if i-1 < n
+            if dp[i-1][j] == [0,0,0]:
+                queue.append((i-1, j))
+            red, green, rainbow = dp[i][j]
+            up_color = c[i-1][j]
+            dp[i-1][j][2] += dp[i][j][current_color]
+            if current_color == up_color
+                dp[i-1][j][up_color] += dp[i][j][current_color]
+                
+
+            
+            
+            
+    return dp[0][0][2]
+
+
+    
+
+    

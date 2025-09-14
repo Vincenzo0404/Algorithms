@@ -1,0 +1,35 @@
+Esercizio (max 9)
+Dato un insieme di intervalli chiusi [ai,bi][ai​,bi​], 1≤i≤k1≤i≤k,
+ trovare un sottoinsieme massimale di intervalli che si intersechino ciascuno. 
+ Per esempio, dato {[1,2],[3,5],[4,5],[5,7]}, l'algoritmo 
+ restituisce {[3,5],[4,5],[5,7]}.
+
+Suggerimento: NON pensare su un algoritmo greedy.
+
+Esercizio 3. (max 7)
+Dare lo pseudo-codice di un algoritmo che preso in input un grafo non diretto e 
+connesso G, un suo nodo u, un vettore dei padri P relativo a una BFS da u in G e 
+un arco ⟨v,w⟩ che non appartiene a G, ritorna True se e solo se l'aggiunta 
+dell'arco {v,w} non cambia le distanze da u.
+
+L'algoritmo deve avere complessità O(n).
+
+Esercizio 4 (max 8)
+Ricorda che una passeggiata in un grafo diretto è un cammino che potrebbe 
+ripetere i vertici e archi. Dare lo pseudocodice di un algoritmo che prenda in 
+input un grafo diretto G, due vertici u,v e un intero k e restituisca il 
+numero di passeggiate distinte di lunghezza k da u a v. L'algoritmo dovrebbe 
+avere complessità O(nmk).
+
+
+func4(g, u, v, k)
+    n = len(g)
+    dp = matrice n x (k + 1) inizializzata a 0 #dp[i][j] = numero di passeggiate distinte che partono da u e arrivano ad i lunghe j
+    dp[u][0] = 1 #passeggiata nulla
+
+    for j in 1 .. k:
+        for i in 0 .. n - 1: #nodi numerati a partire da 0
+            for y in g[i]:
+                dp[y][j] += dp[i][j-1]
+    return dp[v][k]
+

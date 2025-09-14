@@ -1,0 +1,57 @@
+dijkstra(g, source):
+    n = len(g)
+    visited = [False] * n
+    dist = [inf] * n
+    parent = [-1] * n
+    heap = MinHeap()
+    dist[source] = 0
+    parent[source] = source
+    heap.push((0, source))
+
+    while heap:
+        u, d_u = heap.pop()
+
+        if visited[u]: #se il nodo è già in R è inutile che lo processo nuovamente perché conosco già la distanza migliore
+            continue
+        
+        visited[u] = True #visited segnala i nodi in R ovvero quelli di cui conosciamo la distanza definitiva
+
+        for (v, w) in g[u]:
+            if not visited[v] and dist[v] > dist[u] + w: # se v non è in R e ho trovato un percorso migliore per v aggiungilo nell'heap
+                parent[v] = u
+                dist[v] = dist[u] + w
+                heap.push((dist[v], v))
+                
+    return parent, dist
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

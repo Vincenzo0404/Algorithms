@@ -1,0 +1,166 @@
+Progettazione di Algoritmi – Esame 23 luglio 2024
+
+Esercizio 1: Un grafo non-diretto G è detto equanime se per ogni vertice x, ogni albero di visita BFS T₁ 
+con radice x e ogni albero di visita T₂ DFS con radice x, abbiamo che T₁ = T₂. Dare lo pseudocodice di un 
+algoritmo O(n) per stabilire se un grafo dato in input è equanime.
+
+Esercizio 2: Dato un grafo con pesi p(v) sui vertici e pesi p(e) sugli archi, il peso totale di un cammino è la 
+somma dei pesi dei vertici e archi sul cammino. Assumendo che p(v) > 0 per ogni vertice v e p(e) > 0 per 
+ogni arco, dare lo pseudocodice di un algoritmo O(nm) che prende in input G, p e due vertici x, y e 
+trova il peso minimo di un cammino da x a y.
+
+Esercizio 3: Dare lo pseudocodice di un algoritmo che accetta in input un grafo G diretto e aciclico con 
+vertici colorati rosso, blu, e verde e una copia di vertice u e v. L’algoritmo determina se esiste un 
+cammino diretto da u a v con vertici di tutti e tre colori presenti nel cammino. (Quindi, se esiste un 
+cammino con al minimo un vertice rosso, al minimo uno blu, e al minimo uno verde, l’algoritmo 
+restituisce “SÌ”, altrimenti, se ogni cammino da u a v ha al massimo due colori distinti, l’algoritmo 
+restituisce “NO”). L’algoritmo dovrebbe avere complessità O(n+m).
+
+Esercizio 4: Sia A un array di interi di lunghezza n. Una montagna in A di lunghezza j è un indice i tale che:
+- j ≤ i ≤ n-j,
+- A[i-j] ≤ A[i-j+1] ≤ A[i-j+2] ≤ ... ≤ A[i-1] ≤ A[i]
+- A[i] ≥ A[i+1] ≥ A[i+2] ≥ ... ≥ A[i+j]
+
+Dare lo pseudocodice di un algoritmo O(n) per trovare la lunghezza massima di una montagna in A
+
+
+
+func4(A):
+    n = len(A)
+    new = True
+    max = infinito
+    last_end = 0
+
+    for i in range(n-1):
+        if A[i] <= A[i+1]:
+            if new:
+                start = i
+                new = False
+            else:
+                end = i
+                max = max(min(start - last_end, n - cima + end))
+                last_end = i
+                new = True
+        else if A[i] >= A[i+1] and not new:
+            cima = i
+        
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func3(G, u, v):
+    sorted = topsort(G)
+    n = len(G)
+    colors = array lungo n di triple inizializzate a (0, 0, 0) #0 = rosso, 1 = blu, 2 = verde
+    colors[u][u.color] = 1
+    i = sorted.indexOf(u)
+
+    for x in range(i, n): 
+        x_colors = colors[x]
+        for v in g[x]:
+            colors[v] union x_colors
+            colors[v][v.color] = 1
+
+    if colors[y] == (1, 1, 1):
+        return True
+    return False            
+        
+
+def func2(adj, p_v, p_e, x, y):
+    """
+    adj: lista di adiacenza, adj[u] = lista di vicini v
+    p_v[v]: peso del nodo v
+    p_e[(u,v)] o p_e[(v,u)]: peso dell’arco
+    """
+    n = len(adj)
+    INF = float('inf')
+    dist = [INF] * n
+    dist[x] = p_v[x]
+
+    # min-heap di (distanza attuale, nodo)
+    heap = [(dist[x], x)]
+
+    while heap:
+        d, u = heapq.heappop(heap)
+
+        # se estraggo un nodo obsoleto, salto
+        if d > dist[u]:
+            continue
+
+        for v in adj[u]:
+            new_cost = dist[u] + p_e[(u, v)] + p_v[v]
+            if new_cost < dist[v]:
+                dist[v] = new_cost
+                heapq.heappush(heap, (new_cost, v))
+
+    return dist[y]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func1(G):
+    n = len(G)
+    vis = [False] * n
+    for x in range(n) #nodi numerati da 0
+        if not vis[x]
+
+            node_counter = 0
+            edge_counter = 0
+            if not dfs(G, x, vis, node_counter, edge_counter)
+                return False
+            node_counter = 0
+            edge_counter = 0
+    return True
+    
+dfs(G, u, vis, node_counter, edge_counter):
+    vis[u] = True
+    node_counter += 1
+    is_tree = True
+    for v in g[u]
+        edge_counter += 0.5
+        if edge_counter > node_counter - 1
+            return False
+        if not vis[v]:
+            is_tree = dfs(v, vis, node_counter, edge_counter)
+    return is_tree

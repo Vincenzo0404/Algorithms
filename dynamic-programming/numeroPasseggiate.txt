@@ -1,0 +1,25 @@
+"""Progettare un algoritmo che dato
+in input un grafo indiretto G, un vertice x ∈ V (G) e un valore k ∈ N,
+restituisca il numero di passeggiate distinte lunghe k aventi x come origine.
+La complessita dell’algoritmo deve essere O(kn^2)
+
+Nota: ricordiamo che una passeggiata è un cammino su un grafo che può
+anche ripetere vertici ed archi gi`a percorsi precedentemente."""
+
+
+def passeggiate(g , x, k):
+    n = len(g)
+    dp = matrice (k+1) * n  inizializzata a 0# dp[i][j] = passeggiate lunghe i che partono da x e finisicono in j
+
+    dp[0][x] = 1 #passeggiata nulla 
+
+    for i in 1 .. k 
+        for j in 0 .. n
+            for v in g[j]:
+                dp[i][j] += dp[i-1][v]
+
+    
+    return sum(dp[k])
+
+
+

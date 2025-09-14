@@ -1,0 +1,21 @@
+Dato un grafo diretto G con pesi sugli archi, il peso di un ciclo è la somma dei pesi degli archi. 
+Dare lo pseudocodice di un algoritmo che prenda in input un grafo diretto con pesi e trovi il ciclo di peso minimo.
+Se il grafo non ha cicli, l’algoritmo dovrebbe restituire "INFINITY".
+L’algoritmo dovrebbe avere complessità O(m(n+m)logn).
+
+
+func(g)
+    cycles = []
+    for u, v in g.edges
+        dist, parent = Dijkstra(g, v)
+        t = u
+        cycle = []
+        while t != parent[t]
+            cycle.append((t, parent[t]))
+            t = parent[t]
+        cycle.append((u, v))
+        cycles.append((dist[u] + (u, v).weight, cycle))
+
+    return   argmin w
+            w, c in cycles
+    

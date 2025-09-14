@@ -1,0 +1,72 @@
+Esercizio 1
+Per un certo grafo non diretto connesso e pesato G sono stati appena calcolati il minimo albero di copertura T₁ 
+e l'albero dei cammini minimi T₂ dal nodo 1 agli altri nodi di G. Si consideri ora il grafo G' ottenuto da G incrementando 
+il costo di ciascun arco di G di una stessa quantità. Dimostrare o confutare ciascuna delle seguenti affermazioni:
+
+a T₁ è un albero di copertura minimo anche per il grafo G'.
+b T₂ è un albero dei cammini minimi con sorgente il nodo 1 anche per il grafo G'.
+
+a:
+    si perché ad esempio valutando l'algoritmo di kruskal anche se aumento tutti gli archi di una costante, l'ordinamento
+    tra essi rimane identico a quello di prima, i pesi sono solamente traslati in avanti, quindi l'algoritmo farà le stesse
+    esatte scelte nello stesso ordine.
+b:
+    no perché avendo aumentato tutti i pesi di un valore costante, si perde la proporzionalità tra i pesi totali dei cammini
+    quindi ad esempio un cammino che prima aveva 4 archi di peso 1 era preferito a un cammino di un arco di peso 5 ma ora non
+    è più così. i cammini minimi vengono preservati sicuramente solo se vengono moltiplicati per una costante
+
+Esercizio 2
+Sia A[1,...,n] un array di n interi con n dispari. Sia A ordinato e ogni valore occorre o uno o due volte. 
+Dare il pseudocodice di un algoritmo O(log n) che prenda in input l’array A e trova un valore presente una sola volta.
+Per esempio, dato il input: A = [1, 2, 2, 5, 7, 9, 9, 10, 10], l’algoritmo può restituire "7" o alternativamente "1".
+
+Esercizio 3
+Una foglia di un albero è un vertice con un solo vicino. Dare lo pseudocodice per un algoritmo che prende in input 
+un albero di n vertici in formato del vettore dei padri e restituisce un elenco di tutte le foglie con complessità O(n).
+
+Esercizio 4
+Una pedina è posizionata sulla casella (1, 1) in alto a sinistra di una scacchiera n×n e mediante una sequenza di 
+mosse tra caselle adiacenti deve raggiungere la casella (n, n) in basso a destra.
+Una pedina posizionata sulla generica casella (i, j) ha al più due mosse possibili: spostarsi verso il basso nella 
+casella (i+1, j), posto che i < n, j < n, spostarsi verso destra nella casella (i, j+1), posto che j < n, o spostarsi 
+verso destra nella casella (i+1, j), posto che i < n.
+La sequenza di caselle toccate determina un cammino. Ogni casella della scacchiera ha un colore c(i, j) che è o rosso o verde.
+Descrivere un algoritmo che in tempo O(n²) calcola il numero di cammini che passano solamente 
+per caselle rosse e vanno da (1, 1) a (n, n).
+
+func4(n, c):
+    if c[0][0] != rosso:
+        return 0
+    
+    dp = matrice (n x n) inizializzata a 0 #dp[i][j] = numero di cammini diversi rossi da 1, 1, a i, j
+
+    dp[0][0] = 1
+
+    for i in range(n):
+        for j in range(n):
+            if c[i][j] != "rosso":
+                continue
+            if i + 1 < n and c[i+1][j] == "rosso":
+                dp[i+1][j] += dp[i][j]
+            if j + 1 < n and c[i][j+1] == "rosso":
+                dp[i][j + 1] += dp[i][j]
+    return dp[-1][-1]
+            
+
+
+
+
+
+
+func2(arr, a = 0, b = len(arr) - 1) #default
+    n = b - a + 1
+    if n == 1:
+        return arr[a]
+    m = (a + b) // 2
+    m -= m % 2
+    if arr[m] == arr[m + 1]:
+        return func2(arr, m + 2, b)
+    else:
+        return func2(arr, a, m)
+
+

@@ -1,0 +1,36 @@
+"""Dare lo pseudocodice per risolvere il seguente problema: dati n oggetti x1, x2, ..., xn,
+ognuno di un costo ci e un valore vi, con 1 <= i <= n, e un vincolo A,
+trovare il sottoinsieme di x1, x2, ..., xn di costo minimo con valore totale almeno A.
+"""
+
+func(cost, price, A):
+    n = len(cost)
+    c = sum(price)
+    dp = matrice (n + 1) x c inizializzata a 0 #dp[i][j] = costo minimo per ottenere un prezzo totale j usando al più i oggetti
+    dp[0] = inf, ... , inf
+    dp[0][0] = 0
+    for i in 1 .. n
+        for j in 0 .. c
+            if price[i] > j:
+                dp[i][j] = dp[i-1][j] #non posso prendere l'oggetto, quindi il minimo è il minimo con un oggetto in meno
+            else:
+                dp[i][j] = min(cost[i] + dp[i-1][j-price[i]], dp[i-1][j])
+    
+    min = dp[n][[A]]
+    j = A
+    for k in A+1 .. c
+        if A[k] < min
+            min = A[k]
+            j = k
+
+
+    items = []
+    i = n
+    while i >= 0 and j >= 0
+        if dp[i][j] == dp[i-1][j]
+            i-= 1
+        else   
+            i-= 1
+            j -= price[i]
+            items.append(i)
+    return items

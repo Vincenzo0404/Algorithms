@@ -1,0 +1,112 @@
+Progettazione di Algoritmi – Esame 5 giugno 2025
+
+Esercizio 1. Dare lo pseudocodice di un algoritmo che prenda in input un grafo G diretto e aciclico e due 
+vertici x e y e stabilisce se esiste un cammino da x a y di lunghezza dispari. Ricorda che la lunghezza di 
+un cammino è il numero di archi nel cammino. L’algoritmo dovrebbe avere complessità O(n+m).
+
+Esercizio 2. Sia A un array di interi di lunghezza n. Un’inversione in A è un paio di indici (i, j) con i < j e 
+A[i] > A[j]. Per esempio, con A = [6, 5, 4, 8], (2,3) è un’inversione perché A[2] = 5 > A[3] = 4. Dare lo 
+pseudocodice di un algoritmo per contare il numero di inversioni in un array dato in input. 
+Nell’esempio, l’algoritmo restituisce 3 (le inversioni sono (1,2), (1,3), e (2,3)). L’algoritmo dovrebbe 
+avere complessità O(n (log n)^2).
+
+Esercizio 3. Dare lo pseudocodice di un algoritmo che prende in input il vettore dei padri P[] di un 
+albero e due vertici x e y e trova la distanza da x a y con complessità O(n).
+
+Esercizio 4. Dare lo pseudocodice di un algoritmo che prende in input un grafo G non diretto con pesi 
+p(e) sugli archi e restituisce in output un albero di copertura di peso massimo. Includere un argomento 
+sulla correttezza dell’algoritmo.
+
+
+func4(G)
+
+    kruskal al contrario
+
+
+
+
+
+
+
+func3(G, x, y):
+    for ogni nodo v in G:
+        visited[v][0] = false   // cammino pari
+        visited[v][1] = false   // cammino dispari
+
+    queue = [(x, 0)]  // iniziamo con cammino di lunghezza 0 (pari)
+    visited[x][0] = true
+
+    while queue non è vuota:
+        (u, parity) = queue.pop()
+        for ogni nodo v adiacente a u:
+            next_parity = 1 - parity  // l'arco cambia la parità
+            if not visited[v][next_parity]:
+                visited[v][next_parity] = true
+                queue.push((v, next_parity))
+
+    return visited[y][1]  // vero se c'è un cammino dispari
+
+
+
+
+
+
+func2(A):
+
+    n = len(A)
+
+    if n == 1:
+        reutrn A[0]
+
+    m = n // 2
+    inv_l, left = func2(A[0:m])
+    inv_r, right = func2(A[m:n])
+    
+    inv_m = 0
+    i = 0
+    j = m
+    sorted = []
+    while i < len(left) and j < len(right):
+        if A[i] > A[j]:
+            inv_m += len(left) - i
+            j += 1
+            sorted.append(right[j])
+        else:
+            i += 1
+            sorted.append(left[i])
+
+    while i < m
+        sorted.append(left[i])
+    
+    while j < m:
+        sorted.append(left[j])
+
+    return inv_l + inv_r + inv_m, sorted
+        
+
+
+    
+
+
+
+func1(g, x, y):
+    n = len(g)
+    odd = [False] * n
+    even = [False] * n
+
+    even[x] = True
+
+    queue = Queue()
+    queue.append(x)
+
+    while queue:
+        u = queue.popleft()
+        for v in g[u]:  # assumo g[u] lista di adiacenti
+            if even[u] and not odd[v]:
+                odd[v] = True
+                queue.append(v)
+            if odd[u] and not even[v]:
+                even[v] = True
+                queue.append(v)
+
+    return odd[y]

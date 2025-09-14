@@ -1,0 +1,97 @@
+1. Quando basta una BFS sugli stati?
+
+Funziona quando:
+
+Lo spazio degli stati è finito e discreto (tipo “numero di rossi”, “numero di blu”, “parità”, “differenza rossi-blu”).
+
+Non c’è un costo cumulativo reale che deve essere minimizzato, ma solo una condizione da verificare (es: raggiungibilità di uno stato valido).
+
+Tutti gli “avanzamenti” valgono lo stesso (cioè non c’è differenza di peso fra un passo e l’altro).
+
+👉 È come dire: ogni arco nello spazio degli stati costa “1” → quindi la BFS è perfetta, e visited basta a evitare esplosioni.
+
+Esempi:
+
+“Posso arrivare a y passando per lo stesso numero di rossi e blu?” (il tuo caso).
+
+“Esiste un cammino con lunghezza pari?” → stato = (nodo, parità).
+
+“Esiste un cammino che passa per un multiplo di 3 archi?” → stato = (nodo, resto mod 3).
+
+In generale: quando controlli proprietà strutturali del cammino, non ottimi costi.
+
+2. Quando serve Dijkstra (o simili)?
+
+Serve quando:
+
+Il problema non è solo di raggiungibilità ma di ottimizzazione (minimizzare/maximizzare una somma).
+
+Gli archi hanno pesi non uniformi.
+
+Lo stato include un costo numerico cumulativo, che non è limitato a pochi valori discreti (può variare da 0 fino a grandi numeri).
+
+In quel caso:
+
+Non basta un “visited” booleano, perché puoi arrivare a uno stesso nodo con lo stesso “profilo” ma con costo migliore.
+
+Devi mantenere per ogni stato il costo minimo trovato finora.
+
+E allora serve un algoritmo di rilassamento: Dijkstra se i pesi sono non negativi, Bellman-Ford se ci sono negativi.
+
+Esempi:
+
+Classico shortest path con pesi sugli archi.
+
+“Cammino di minimo costo che visita al più k nodi speciali” → stato = (nodo, k), ma su ciascuno devi mantenere il costo ottimo.
+
+3. Sintesi
+
+BFS multistato: quando lo stato si evolve in modo discreto e “ogni passo vale lo stesso”, e basta sapere se uno stato è raggiungibile o no.
+
+Dijkstra/Bellman-Ford: quando lo stato ha un costo numerico cumulativo da ottimizzare, e non puoi fermarti alla prima visita perché un arrivo successivo potrebbe avere un costo migliore.
+
+
+--ESEMPIO--
+
+
+🔹 Caso 1 — Stati discreti, nessuna ottimizzazione
+
+Ogni avanzamento è deterministico e uniforme: se sei in uno stato 
+(v,r,b)
+(v,r,b) e vai a un vicino rosso, arrivi sempre in 
+(u,r+1,b)
+(u,r+1,b).
+
+Non c’è un “peso” associato che potrebbe cambiare a seconda del cammino da cui sei arrivato.
+
+Quindi: se arrivi una volta a 
+(u,r+1,b)
+(u,r+1,b), hai già trovato tutto quello che c’era da sapere su quello stato.
+
+Non serve riesplorarlo, basta un booleano visited.
+👉 BFS multistato è sufficiente e garantisce polinomiale.
+
+🔹 Caso 2 — Stati con costo cumulativo da ottimizzare
+
+Ora lo stato non è solo 
+(v,r,b)
+(v,r,b), ma 
+(v,r,b,costo)
+(v,r,b,costo).
+
+Se arrivi in 
+(u,r+1,b)
+(u,r+1,b), il costo dipende da come ci sei arrivato. Un altro cammino può portarti allo stesso stato 
+(u,r+1,b)
+(u,r+1,b) ma con costo minore.
+
+In questo caso non puoi “marcare” visited e dimenticartene: devi mantenere il miglior costo trovato finora, e rilassare gli archi.
+
+Ecco perché servono algoritmi tipo Dijkstra (pesi non negativi) o Bellman-Ford (pesi negativi).
+👉 Non basta BFS, perché BFS “ignora” la differenza fra costi diversi.
+
+🔹 Intuizione pratica
+
+Se lo stato è solo un’etichetta discreta (parità, differenza rossi/blu, numero di step mod k…) → BFS con visited funziona.
+
+Se lo stato porta con sé un valore da minimizzare/massimizzare (distanza, costo, guadagno…) → serve un algoritmo di ottimizzazione sui cammini (Dijkstra, Bellman-Ford, DP con relax).

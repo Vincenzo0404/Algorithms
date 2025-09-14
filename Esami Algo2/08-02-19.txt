@@ -1,0 +1,103 @@
+"""
+Progettazione di Algoritmi – Esame 8 febbraio 2019
+
+Esercizio 1. (max 7) Dare il pseudocodice di un algoritmo che accetta in input un grafo G non diretto
+con pesi sugli archi e restituisce un albero di copertura di peso massima. Discutere la correttezza
+dell’algoritmo e la complessità.
+
+Esercizio 2. (max 7) Sia A[1,...,n] un array di n interi con n dispari. Sia A ordinato e ogni valore
+occorre esattamente due volte tranne uno. Dare il pseudocodice per un algoritmo O(log n) che prenda in input
+l’array A e trova il valore che presenta solo una volta. Per esempio, dato il input: A = [2, 2, 5, 5, 7, 9, 9, 10, 10],
+l’algoritmo restituisce “7”. Dato il input: A = [1, 1, 4, 4, 6, 6, 8, 8, 9], l’algoritmo restituisce “9”.
+
+Exercise 3 (max 8) Una pedina è posizionata sulla casella (1, 1) in alto a sinistra di una scacchiera n×n e
+mediante una sequenza di mosse tra caselle adiacenti deve raggiungere la casella (n, n) in basso a destra.
+Una pedina posizionata sulla generica casella (i, j) ha al più due mosse possibili: spostarsi verso il basso
+nella casella (i + 1, j), posto che i < n, o spostarsi verso destra nella casella (i, j + 1), posto che j < n.
+La sequenza di caselle toccate determina un cammino. Ogni casella della scacchiera ha un colore c(i, j) che è
+o rosso o verde. Descrivere un algoritmo che in tempo O(n^2) calcola il numero di cammini che passano solamente
+per caselle rosse e vanno da (1, 1) a (n, n).
+
+Exercise 4 (max 8) Un cavallo bianco è posizionato sulla casella (x1, y1) di una scacchiera n×n e mediante
+una sequenza di mosse deve raggiungere il re nero sulla casella (x2, y2). Un cavallo posizionato sulla
+generica casella (i, j) ha al più otto mosse possibili: ad (i + 1, j + 2), (i + 2, j + 1), (i + 2, j - 1),
+(i + 1, j - 2), (i - 1, j - 2), (i - 2, j - 1), (i - 2, j + 1), (i - 1, j + 2). Descrivere un algoritmo per
+determinare se esiste una serie di mosse da posizione (x1, y1) a (x2, y2) e se esiste un tale seria, trova
+con il numero minimo di mosse.
+"""
+
+
+
+
+
+
+
+
+
+
+
+
+func4(n, x1, y1, x2, y2)
+    dp[i][j] = matrice n x n inizializzata a + infinito #numero minimo di mosse per arrivare alla casella i, j
+    dp[x1][y1] = 0
+    moves = [[1, 2], [1, -2], [2, 1], [2, -1], [-1, 2], [-1, -2], [-2, 1], [-2, -1]]
+    
+    queue = Queue((x1, y1))
+
+    while queue:
+        x, y = queue.popleft()
+        for i, j in moves:
+            to_x, to_y = x+i, y+j
+            if  0 <= to_x < n and 0 <= to_y < n and dp[to_x][to_y] ==  +inf
+                queue.append((to_x, to_y))
+                dp[to_x][to_y] = dp[x][y] + 1
+    return dp[x2][y2]
+
+
+func3(board, color)
+    if color[0][0] == 1 #0 rosso 1 verde
+        return 0
+    n = len(board)
+    dp = matrice n x n inizializzata 0 #dp[i][j] = numero di cammini solo rossi per arrivare a i, j da 0, 0
+    dp[0][0] = 1
+    for i in [0..n-1]
+        for j in [0..n-1]
+            if j + 1 < n
+                if color[i][j+1] == 0
+                    dp[i][j+1] += dp[i][j]
+            if i+1 < n 
+                if color[i+1][j] == 0
+                    dp[i+1][j] += dp[i][j]
+    return dp[n-1][n-1]
+
+
+
+
+func2(arr):
+    n = len(arr)
+    i = 0, j = n-1
+    
+    
+    while i < j:
+        m = (i + j) // 2
+
+        if m % 2 == 0:
+            m += 1
+        if arr[m] == arr[m-1]:
+            i = m + 2
+        else:
+            j = m
+
+    return arr[i]
+
+
+func1(G):
+    nego tutti gli archi O(m)
+    applico kruskal sugli usando gli archi negati O(m log m)
+    se esiste il maximum spanning tree lo restituisco e il peso totale è il peso restituito da kruskal negato
+
+
+L'algoritmo risulta essere corretto poiché risulterebbe analogo a negare il peso di tutti gli archi, applicare kruskal normalmente
+e restituire il peso totale negato. Questo perché negando gli archi la correttezza di kruskal non cambia, tuttavia ad ogni passo scelgo in realtà gli archi
+che in origine avevano un peso maggiore in maniera ordinata. Quindi negando il risultato finale ottengo il peso di tale maximum spanning tree
+costo totale = O(m log m)
